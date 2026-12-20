@@ -1,49 +1,60 @@
 # Foobara::DomainGenerator
 
-TODO: Delete this and the text below, and describe your gem
-
-Welcome to your new gem! In this directory, you'll find the files you need to be able to package up your Ruby library
-into a gem. Put your Ruby code in the file `lib/foobara/domain_generator`. To experiment with that code,
-run `bin/console` for an interactive prompt.
+`foobara-domain-generator` generates Foobara domains.
 
 ## Installation
 
-TODO: Replace `UPDATE_WITH_YOUR_GEM_NAME_PRIOR_TO_RELEASE_TO_RUBYGEMS_ORG` with your gem name right after releasing it
-to RubyGems.org. Please do not do it earlier due to security reasons. Alternatively, replace this section with
-instructions to install your gem from git if you don't plan to release to RubyGems.org.
+Add `foobara-domain-generator` to your Gemfile or .gemspec file and `bundle install`.
 
-Install the gem and add to the application's Gemfile by executing:
-
-    $ bundle add UPDATE_WITH_YOUR_GEM_NAME_PRIOR_TO_RELEASE_TO_RUBYGEMS_ORG
-
-If bundler is not being used to manage dependencies, install the gem by executing:
-
-    $ gem install UPDATE_WITH_YOUR_GEM_NAME_PRIOR_TO_RELEASE_TO_RUBYGEMS_ORG
+Or even just `gem install foobara-domain-generator` if playing with it directly.
 
 ## Usage
 
-TODO: Write usage instructions here
+You can use the gem to generate a Foobara domain, with or without an organization.
 
-## Development
+### Domain
 
-If using Foobara locally, then run the following (TODO: make this no-longer necessary.)
+Passing only `--name` generates a domain. The command below will therefore create a `SomeDomain` domain:
 
-```bash
-bundle config set local.foobara ../foobara
-bundle config set disable_local_branch_check true
+```sh
+foob g domain -n SomeDomain
 ```
 
-After checking out the repo, run `bin/setup` to install dependencies. Then, run `rake spec` to run the tests. You can
-also run `bin/console` for an interactive prompt that will allow you to experiment.
+### Organization
 
-To install this gem onto your local machine, run `bundle exec rake install`. To release a new version, update the
-version number in `version.rb`, and then run `bundle exec rake release`, which will create a git tag for the version,
-push git commits and the created tag, and push the `.gem` file to [rubygems.org](https://rubygems.org).
+You can include the organization in the name to namespace the domain under it. This creates `SomeDomain` inside the `SomeOrg` module:
+
+```sh
+foob g domain -n SomeOrg::SomeDomain
+```
+
+You can also pass the organization with `-o` (`--organization-name`) instead. This creates `OtherDomain` inside the `OtherOrg` module:
+
+```sh
+foob g domain -n OtherDomain -o OtherOrg
+```
+
+### Full module name
+
+You can pass `--full-module-name` to give the complete module name explicitly:
+
+```sh
+foob g domain -n ThirdDomain -o ThirdOrg --full-module-name ThirdOrg::ThirdDomain
+```
 
 ## Contributing
 
 Bug reports and pull requests are welcome on GitHub
-at https://github.com/[USERNAME]/foobara-domain-generator.
+at [foobara/domain-generator](https://github.com/foobara/domain-generator)
+
+To work on an existing issue or submit a Pull Request:
+
+1. Fork the repository and clone it onto your local machine
+2. Run `bundle install` to install dependencies
+3. Run `rake` to ensure that everything works before making any changes
+4. Implement your changes
+5. Re-run `rake` to make sure that all tests and RuboCop pass
+6. Commit your changes, push to GitHub and open a pull request for review
 
 ## License
 
